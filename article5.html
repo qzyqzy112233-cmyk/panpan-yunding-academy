@@ -1,0 +1,379 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>主C英雄应该如何选择装备？ - 潘老师的金铲铲学习营地</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+            background: #071426;
+            color: #e5eaf2;
+            line-height: 1.8;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        header {
+            background: #0c1d35;
+            border-bottom: 1px solid #c9a44c;
+            padding: 22px 20px;
+        }
+
+        .header-content {
+            max-width: 1100px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            color: #e5c477;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #cbd5e1;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #e5c477;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .article {
+            background: #10243e;
+            border: 1px solid #263e5d;
+            border-radius: 14px;
+            padding: 38px;
+        }
+
+        .category {
+            display: inline-block;
+            color: #e5c477;
+            background: rgba(201, 164, 76, 0.12);
+            border: 1px solid rgba(201, 164, 76, 0.4);
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        h1 {
+            color: #f5d98c;
+            font-size: 32px;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .intro {
+            background: #172f4d;
+            border-left: 4px solid #c9a44c;
+            padding: 20px;
+            border-radius: 6px;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: #e5c477;
+            font-size: 21px;
+            margin: 32px 0 14px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            color: #d1d9e6;
+        }
+
+        .tip {
+            background: rgba(201, 164, 76, 0.09);
+            border: 1px solid rgba(201, 164, 76, 0.3);
+            padding: 17px 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .tip strong {
+            color: #f0ce78;
+        }
+
+        .summary {
+            margin-top: 35px;
+            padding: 22px;
+            background: #172f4d;
+            border: 1px solid #c9a44c;
+            border-radius: 10px;
+        }
+
+        .summary h2 {
+            margin-top: 0;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 10px 22px;
+            border: 1px solid #c9a44c;
+            border-radius: 6px;
+            color: #e5c477;
+            transition: 0.3s;
+        }
+
+        .back:hover {
+            background: #c9a44c;
+            color: #071426;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px 15px;
+            color: #718096;
+            font-size: 13px;
+            border-top: 1px solid #1e3550;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 600px) {
+            .article {
+                padding: 22px 18px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+
+            .logo {
+                font-size: 19px;
+            }
+
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-content">
+        <a href="./index.html" class="logo">潘老师的金铲铲学习营地</a>
+
+        <nav>
+            <a href="./index.html">首页</a>
+            <a href="./beginner.html">新手入门</a>
+            <a href="./guide.html">图文攻略</a>
+            <a href="./video.html">视频教程</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <article class="article">
+
+        <div class="category">装备攻略 · 装备分配</div>
+
+        <h1>主C英雄应该如何选择装备？</h1>
+
+        <div class="subtitle">
+            学会根据英雄特点搭配装备，而不是看到什么装备就往身上装。
+        </div>
+
+        <div class="intro">
+            很多时候，一套阵容能不能打出效果，除了英雄星级和阵容搭配，主C的装备也非常重要。
+
+            同样一个英雄，装备搭配合理，可能打出很高的伤害；装备搭配不合适，就算英雄升到三星，也不一定能发挥出应有的作用。
+
+            这篇咱们就来聊聊，主C到底应该怎么选装备。
+        </div>
+
+        <h2>一、先了解主C的技能</h2>
+
+        <p>
+            选择装备之前，第一件事不是看装备，而是先看英雄的技能。
+            因为技能决定了英雄主要依靠什么方式打伤害。
+        </p>
+
+        <p>
+            有些英雄主要依靠技能造成伤害，有些英雄依靠普通攻击持续输出，还有一些英雄需要频繁释放技能，才能发挥最大的作用。
+        </p>
+
+        <p>
+            所以，咱们不能只看英雄的名字或者羁绊，就直接决定给他什么装备。
+            先搞清楚他的技能机制，后面的装备选择才有依据。
+        </p>
+
+        <div class="tip">
+            <strong>潘潘注意了：</strong>
+            选装备之前先看看技能说明，别看哪个装备看起来厉害，就直接给主C安排上了。装备再好，不适合英雄也发挥不出来呀！
+        </div>
+
+        <h2>二、判断英雄的输出方式</h2>
+
+        <p>
+            了解技能之后，咱们还需要判断主C属于哪种输出类型。
+        </p>
+
+        <p>
+            <strong>1. 技能爆发型：</strong>
+            这类英雄主要依靠技能打出一波或者多波高额伤害，选择装备时需要考虑法术强度、技能伤害以及技能释放频率。
+        </p>
+
+        <p>
+            <strong>2. 普攻持续输出型：</strong>
+            这类英雄主要通过普通攻击造成伤害，选择装备时需要考虑攻击速度、攻击力以及持续输出能力。
+        </p>
+
+        <p>
+            <strong>3. 混合输出型：</strong>
+            有些英雄既依赖普通攻击，也依赖技能伤害。这时候就要结合技能机制，判断哪种伤害方式更重要。
+        </p>
+
+        <p>
+            只有先确定英雄的主要输出方式，才能知道应该优先考虑哪一类装备。
+        </p>
+
+        <h2>三、考虑装备之间的搭配</h2>
+
+        <p>
+            主C通常需要多件装备共同发挥作用，而不是只靠一件装备就解决所有问题。
+        </p>
+
+        <p>
+            例如，有的装备主要提高伤害，有的装备能够提供攻击速度，还有的装备能够帮助英雄更快释放技能。
+        </p>
+
+        <p>
+            选择装备时，要考虑这些装备之间能不能互相配合。
+            如果几件装备的效果都集中在同一个方面，可能会造成其他能力不足。
+        </p>
+
+        <p>
+            比如一个依靠普通攻击持续输出的英雄，如果只考虑攻击力，却完全不考虑攻击速度，实际输出效果可能就没有想象中那么好。
+        </p>
+
+        <div class="tip">
+            <strong>敲黑板：</strong>
+            装备搭配不是简单地把三件高伤害装备凑在一起，而是要让它们共同服务于英雄的输出方式。
+        </div>
+
+        <h2>四、不要忽视英雄的生存能力</h2>
+
+        <p>
+            很多玩家选择主C装备时，只想着怎么提高伤害，却忽略了一个问题：英雄能不能活到输出的时候？
+        </p>
+
+        <p>
+            如果主C刚开局就被对方切掉，那么即使装备伤害再高，也没有机会发挥作用。
+        </p>
+
+        <p>
+            所以在某些对局中，适当考虑续航、防御或者保命能力，也可能比单纯增加伤害更加重要。
+        </p>
+
+        <p>
+            当然，也不是每个主C都需要生存装备，具体还是要看英雄技能、阵容搭配和对手的威胁。
+        </p>
+
+        <h2>五、结合实际对局调整</h2>
+
+        <p>
+            装备选择没有绝对固定的答案。
+            即使是同一个英雄，在不同的对局环境中，也可能需要不同的装备搭配。
+        </p>
+
+        <p>
+            如果对手前排特别肉，就要考虑如何提高处理前排的能力；如果对手后排输出很高，就要注意主C的站位和生存问题。
+        </p>
+
+        <p>
+            另外，还要考虑自己当前已经拿到了哪些装备。
+            有时候装备并不完全理想，就需要根据现有装备做出合理调整，而不是一味等待某一件装备。
+        </p>
+
+        <div class="tip">
+            <strong>潘潘注意了：</strong>
+            攻略里的装备推荐可以参考，但别把它当成唯一答案。游戏每一局的装备、对手和局势都不一样，学会根据实际情况调整，才是真的掌握了装备搭配。
+        </div>
+
+        <div class="summary">
+            <h2>本篇总结</h2>
+
+            <p>
+                主C选择装备，最重要的是理解英雄本身，而不是机械地记住装备推荐。
+            </p>
+
+            <p>
+                咱们可以记住这几个步骤：
+            </p>
+
+            <p>
+                ① 先看英雄技能，了解技能机制。
+            </p>
+
+            <p>
+                ② 判断英雄的主要输出方式。
+            </p>
+
+            <p>
+                ③ 考虑装备之间的搭配。
+            </p>
+
+            <p>
+                ④ 根据情况兼顾伤害和生存。
+            </p>
+
+            <p>
+                ⑤ 结合实际对局灵活调整。
+            </p>
+
+            <p>
+                装备是为英雄服务的，理解英雄，才能真正理解装备。
+            </p>
+        </div>
+
+        <a href="./guide.html" class="back">← 返回图文攻略</a>
+
+    </article>
+</main>
+
+<footer>
+    非官方玩家学习网站 · 潘老师的金铲铲学习营地
+</footer>
+
+</body>
+</html>
