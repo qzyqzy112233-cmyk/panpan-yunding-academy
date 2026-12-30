@@ -1,0 +1,615 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图文攻略 - 潘老师的金铲铲学习营地</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #101522;
+            color: white;
+            font-family: "Microsoft YaHei", sans-serif;
+            line-height: 1.8;
+        }
+
+        header {
+            background: #1b263a;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #35425a;
+        }
+
+        header a {
+            color: #f2ca78;
+            text-decoration: none;
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            margin-left: 20px;
+        }
+
+        nav a:hover {
+            color: #f2ca78;
+        }
+
+        .banner {
+            padding: 65px 20px;
+            text-align: center;
+            background:
+                radial-gradient(ellipse at top, #344c70 0%, transparent 70%),
+                linear-gradient(135deg, #243451, #111827);
+        }
+
+        .banner-label {
+            color: #f2ca78;
+            font-size: 13px;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        .banner h1 {
+            color: #f2ca78;
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .banner p {
+            color: #cbd5e1;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .title {
+            color: #f2ca78;
+            font-size: 25px;
+            margin-bottom: 20px;
+        }
+
+        .welcome {
+            background: #1b293e;
+            border: 1px solid #35425a;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 35px;
+        }
+
+        .welcome h2 {
+            color: #f2ca78;
+            font-size: 23px;
+            margin-bottom: 12px;
+        }
+
+        .welcome p {
+            color: #cbd5e1;
+            margin-bottom: 8px;
+        }
+
+        .notice {
+            background: #29364d;
+            border-left: 4px solid #e6bd6c;
+            padding: 13px 16px;
+            margin-top: 15px;
+            color: #f5dfb0;
+            border-radius: 4px;
+        }
+
+        .category-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .category-btn {
+            padding: 12px 25px;
+            border: 1px solid #53627b;
+            border-radius: 8px;
+            background: #1d293d;
+            color: white;
+            cursor: pointer;
+            font-size: 15px;
+            transition: 0.2s;
+        }
+
+        .category-btn:hover {
+            border-color: #f2ca78;
+            color: #f2ca78;
+        }
+
+        .category-btn.active {
+            background: #f2ca78;
+            color: #172238;
+            border-color: #f2ca78;
+            font-weight: bold;
+        }
+
+        .category-content {
+            display: none;
+        }
+
+        .category-content.active {
+            display: block;
+        }
+
+        .category-intro {
+            background: #202f47;
+            border-radius: 8px;
+            padding: 18px 20px;
+            margin-bottom: 22px;
+            color: #cbd5e1;
+        }
+
+        .category-intro strong {
+            color: #f2ca78;
+        }
+
+        .article {
+            background: #1d293d;
+            border: 1px solid #35425a;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            transition: 0.25s;
+        }
+
+        .article:hover {
+            border-color: #b99655;
+            transform: translateY(-2px);
+        }
+
+        .article h2 {
+            color: #f2ca78;
+            font-size: 21px;
+            margin: 12px 0;
+        }
+
+        .article p {
+            color: #cbd5e1;
+            line-height: 1.9;
+            margin-bottom: 10px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #35425a;
+            color: #f2ca78;
+            padding: 4px 12px;
+            border-radius: 5px;
+            font-size: 13px;
+        }
+
+        .article a {
+            display: inline-block;
+            color: #f2ca78;
+            text-decoration: none;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .article a:hover {
+            text-decoration: underline;
+        }
+
+        .teacher-comment {
+            color: #9eabc0;
+            font-size: 14px;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #35425a;
+        }
+
+        .teacher-comment strong {
+            color: #e6bd6c;
+        }
+
+        .bottom-tip {
+            background: linear-gradient(135deg, #253a59, #1b293e);
+            border: 1px solid #9b7a43;
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 35px;
+            text-align: center;
+        }
+
+        .bottom-tip h2 {
+            color: #f2ca78;
+            margin-bottom: 10px;
+        }
+
+        .bottom-tip p {
+            color: #cbd5e1;
+        }
+
+        footer {
+            text-align: center;
+            color: #8290a8;
+            padding: 30px;
+            margin-top: 60px;
+            background: #0c1220;
+            border-top: 1px solid #35425a;
+            font-size: 13px;
+        }
+
+        @media(max-width: 700px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+            }
+
+            nav a {
+                margin: 0 6px;
+            }
+
+            .category-btn {
+                flex: 1 1 40%;
+                padding: 11px 10px;
+            }
+
+            .banner h1 {
+                font-size: 29px;
+            }
+
+            .article {
+                padding: 20px;
+            }
+
+            .article h2 {
+                font-size: 19px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a class="logo" href="index.html">
+        潘老师的金铲铲学习营地
+    </a>
+
+    <nav>
+        <a href="index.html">首页</a>
+        <a href="guide.html">图文攻略</a>
+        <a href="video.html">视频教程</a>
+        <a href="beginner.html">新手入门</a>
+    </nav>
+</header>
+
+<section class="banner">
+    <div class="banner-label">STRATEGY GUIDE</div>
+    <h1>图文攻略专区</h1>
+    <p>学阵容、懂装备、会运营，让每一枚金币都花得明明白白。</p>
+</section>
+
+<main class="container">
+
+    <section class="welcome">
+        <h2>欢迎来到攻略研究室！</h2>
+
+        <p>
+            潘潘，基础课程学完了，接下来咱们开始学习真正的实战技巧。
+        </p>
+
+        <p>
+            这里整理了12篇图文攻略，分成阵容、装备、运营和版本更新四个类别。
+            每篇文章都有一个明确的学习目标。
+        </p>
+
+        <div class="notice">
+            <strong>潘潘注意了：</strong>
+            看关键还是得搞明白为啥这么玩，不然今天学会一套阵容，明天换个版本又不知道该咋办了
+        </div>
+    </section>
+
+    <h2 class="title">攻略分类</h2>
+
+    <div class="category-nav">
+
+        <button class="category-btn active" data-category="lineup">
+            阵容攻略
+        </button>
+
+        <button class="category-btn" data-category="equipment">
+            装备攻略
+        </button>
+
+        <button class="category-btn" data-category="operation">
+            运营攻略
+        </button>
+
+        <button class="category-btn" data-category="version">
+            版本更新
+        </button>
+
+    </div>
+
+    <!-- 阵容攻略 -->
+    <section class="category-content active" id="lineup">
+
+        <h2 class="title">阵容攻略</h2>
+
+        <div class="category-intro">
+            <strong>本分类学习目标：</strong>
+            学会分析一套阵容的组成、核心输出、英雄搭配和站位。
+            不再只会照着攻略抄阵容。
+        </div>
+
+        <article class="article">
+            <span class="tag">第一篇 · 阵容教学</span>
+            <h2>如何学习一套新阵容？</h2>
+            <p>
+                从阵容核心、英雄搭配、装备分配和站位思路入手，
+                学会分析阵容，而不是只记住固定英雄组合。
+            </p>
+            <div class="teacher-comment">
+                <strong>敲黑板：</strong>
+                别光记住要买哪几个英雄，先搞清楚这套阵容为什么厉害。
+            </div>
+            <a href="./article1.html" target="_self">阅读攻略 →</a>
+        </article>
+
+        <article class="article">
+            <span class="tag">第二篇 · 阵容分析</span>
+            <h2>如何判断阵容的核心输出？</h2>
+            <p>
+                了解主输出英雄的技能特点、伤害类型和装备需求，
+                合理分配资源。
+            </p>
+            <div class="teacher-comment">
+                <strong>敲黑板：</strong>
+                装备要给对人，别把主C的装备塞给一个只负责看热闹的英雄。
+            </div>
+            <a href="./article2.html" target="_self">阅读攻略 →</a>
+        </article>
+
+        <article class="article">
+            <span class="tag">第三篇 · 站位技巧</span>
+            <h2>如何根据对手调整站位？</h2>
+            <p>
+                观察对手阵容、关键输出位置和威胁来源，
+                根据对局情况调整队伍站位。
+            </p>
+            <div class="teacher-comment">
+                <strong>敲黑板：</strong>
+                别只盯着自己的棋盘看，对手可不会站着等你赢。
+            </div>
+            <a href="./article3.html" target="_self">阅读攻略 →</a>
+        </article>
+
+    </section>
+
+    <!-- 装备攻略 -->
+    <section class="category-content" id="equipment">
+
+        <h2 class="title">装备攻略</h2>
+
+        <div class="category-intro">
+            <strong>本分类学习目标：</strong>
+            学会理解装备效果、判断装备适配英雄，
+            并根据已有装备灵活调整阵容。
+        </div>
+
+        <article class="article">
+            <span class="tag">第四篇 · 基础教学</span>
+            <h2>如何理解装备合成？</h2>
+            <p>
+                认识基础装备与成装之间的关系，
+                了解不同装备提供的属性和效果。
+            </p>
+            <div class="teacher-comment">
+                <strong>敲黑板：</strong>
+                能合成不代表必须马上合成，先想想这件装备到底给谁用。
+            </div>
+            <a href="./article4.html" target="_self">阅读攻略 →</a>
+        </article>
+
+        <article class="article">
+            <span class="tag">第五篇 · 装备分配</span>
+            <h2>主C英雄应该如何选择装备？</h2>
+            <p>
+                根据英雄技能、攻击方式和阵容定位，
+                选择适合的输出装备。
+            </p>
+            <div class="teacher-comment">
+                <strong>敲黑板：</strong>
+                主C不是谁星级高就一定是谁，装备也不能闭着眼睛乱塞。
+            </div>
+            <a href="./article5.html" target="_self">阅读攻略 →</a>
+        </article>
+
+        <article class="article">
+            <span class="tag">第六篇 · 实战技巧</span>
+            <h2>装备不理想时应该怎么办？</h2>
+            <p>
+                学习根据已有装备调整阵容思路，
+                避免强行追求固定装备组合。
+            </p>
+            <div class="teacher-comment">
+                <strong>敲黑板：</strong>
+                装备不理想别急着摔键盘，学会灵活调整才是真本事。
+            </div>
+            <a href="./article6.html" target="_self">阅读攻略 →</a>
+        </article>
+
+    </section>
+
+    <!-- 运营攻略 -->
+    <section class="category-content" id="operation">
+
+        <h2 class="title">运营攻略</h2>
+
+        <div class="category-intro">
+            <strong>本分类学习目标：</strong>
+            学会管理金币、判断升级时机和搜牌节奏，
+            让每一次花钱都有目的。
+        </div>
+
+        <article class="article">
+            <span class="tag">第七篇 · 经济教学</span>
+            <h2>如何理解金铲铲的经济运营？</h2>
+            <p>
+                学习金币管理、利息机制、连胜连败与升级时机，
+                规划每一回合的经济。
+            </p>
+            <div class="teacher-comment">
+                <strong>敲黑板：</strong>
+                金币不是让你拿来烧着玩的，存钱和花钱都要讲究时机。
+            </div>
+            <a href="./article7.html" target="_self">阅读攻略 →</a>
+        </article>
+
+        <article class="article">
+            <span class="tag">第八篇 · 升级节奏</span>
+            <h2>什么时候应该提升人口等级？</h2>
+            <p>
+                结合当前血量、经济、阵容强度和对局阶段，
+                判断升级时机。
+            </p>
+            <div class="teacher-comment">
+                <strong>敲黑板：</strong>
+                升级不是为了让棋盘看起来热闹，而是为了真正提升战斗力。
+            </div>
+            <a href="./article8.html" target="_self">阅读攻略 →</a>
+        </article>
+
+        <article class="article">
+            <span class="tag">第九篇 · 搜牌技巧</span>
+            <h2>什么时候应该花金币搜牌？</h2>
+            <p>
+                理解搜牌的目的，结合阵容需求和经济情况制定搜牌计划。
+            </p>
+            <div class="teacher-comment">
+                <strong>敲黑板：</strong>
+                商店不是抽奖机，别一上头就把全部家当搜没了。
+            </div>
+            <a href="./article9.html" target="_self">阅读攻略 →</a>
+        </article>
+
+    </section>
+
+    <!-- 版本更新 -->
+    <section class="category-content" id="version">
+
+        <h2 class="title">版本更新</h2>
+
+        <div class="category-intro">
+            <strong>本分类学习目标：</strong>
+            学会阅读版本公告、观察环境变化，
+            不再因为版本更新就完全不知道该玩什么。
+        </div>
+
+        <article class="article">
+            <span class="tag">第十篇 · 版本分析</span>
+            <h2>如何阅读游戏版本更新公告？</h2>
+            <p>
+                关注英雄、羁绊、装备和系统机制的改动，
+                理解更新对游戏环境的影响。
+            </p>
+            <div class="teacher-comment">
+                <strong>敲黑板：</strong>
+                公告不是让你从头读到尾就完事了，重点是看懂哪些改动会影响玩法。
+            </div>
+            <a href="./article10.html" target="_self">阅读攻略 →</a>
+        </article>
+
+        <article class="article">
+            <span class="tag">第十一篇 · 环境分析</span>
+            <h2>如何判断当前版本的强势阵容？</h2>
+            <p>
+                结合实际对局表现、阵容成型难度和同行数量，
+                分析阵容强度。
+            </p>
+            <div class="teacher-comment">
+                <strong>敲黑板：</strong>
+                别看别人吃鸡就马上跟着玩，先看看自己有没有条件玩这套阵容。
+            </div>
+            <a href="./article11.html" target="_self">阅读攻略 →</a>
+        </article>
+
+        <article class="article">
+            <span class="tag">第十二篇 · 更新解读</span>
+            <h2>版本更新后应该如何调整玩法？</h2>
+            <p>
+                及时了解改动，重新评估阵容、装备和运营策略。
+            </p>
+            <div class="teacher-comment">
+                <strong>敲黑板：</strong>
+                版本变了，玩法也要跟着变。不能抱着上个版本的答案不放。
+            </div>
+            <a href="./article12.html" target="_self">阅读攻略 →</a>
+        </article>
+
+    </section>
+
+    <section class="bottom-tip">
+        <h2>攻略看完了，记得去实战练习！</h2>
+        <p>
+            理论知识只是第一步，真正的进步来自每一局的观察和总结。
+        </p>
+        <p>
+            潘潘，别光收藏攻略不看，收藏夹可不会帮你上分！
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 潘老师的金铲铲学习营地</p>
+    <p>非官方玩家学习网站，仅用于金铲铲之战学习交流</p>
+    <p>潘潘，今天也要认真学习哦！</p>
+</footer>
+
+<script>
+    const buttons = document.querySelectorAll(".category-btn");
+    const contents = document.querySelectorAll(".category-content");
+
+    buttons.forEach(button => {
+        button.addEventListener("click", function() {
+
+            const category = this.dataset.category;
+
+            buttons.forEach(item => {
+                item.classList.remove("active");
+            });
+
+            contents.forEach(item => {
+                item.classList.remove("active");
+            });
+
+            this.classList.add("active");
+
+            document.getElementById(category).classList.add("active");
+
+        });
+    });
+</script>
+
+</body>
+</html>

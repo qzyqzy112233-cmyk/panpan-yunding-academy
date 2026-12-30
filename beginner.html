@@ -1,0 +1,708 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新手入门 - 潘老师的金铲铲学习营地</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #101522;
+            color: white;
+            font-family: "Microsoft YaHei", sans-serif;
+            line-height: 1.8;
+        }
+
+        header {
+            background: #1b263a;
+            padding: 20px 8%;
+            border-bottom: 1px solid #35425a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header a {
+            color: #f2ca78;
+            text-decoration: none;
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .header-home {
+            font-size: 14px;
+            font-weight: normal;
+            color: #cbd5e1;
+        }
+
+        .banner {
+            padding: 75px 20px;
+            text-align: center;
+            background:
+                radial-gradient(ellipse at top, #344c70 0%, transparent 70%),
+                linear-gradient(135deg, #243451, #111827);
+            border-bottom: 1px solid #35425a;
+        }
+
+        .banner-label {
+            color: #f2ca78;
+            font-size: 13px;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
+
+        .banner h1 {
+            color: #f2ca78;
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .banner p {
+            color: #cbd5e1;
+            font-size: 15px;
+        }
+
+        .content {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .back {
+            display: inline-block;
+            color: #f2ca78;
+            margin-bottom: 25px;
+            text-decoration: none;
+        }
+
+        .back:hover {
+            color: #ffffff;
+        }
+
+        .intro {
+            background: #1b293e;
+            border: 1px solid #35425a;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .intro h2 {
+            color: #f2ca78;
+            font-size: 23px;
+            margin-bottom: 12px;
+        }
+
+        .intro p {
+            color: #cbd5e1;
+            margin-bottom: 10px;
+        }
+
+        .lesson {
+            background: #1d293d;
+            border: 1px solid #35425a;
+            border-radius: 10px;
+            padding: 28px;
+            margin-bottom: 22px;
+            transition: 0.3s;
+        }
+
+        .lesson:hover {
+            border-color: #b99655;
+        }
+
+        .lesson-number {
+            display: inline-block;
+            color: #e6bd6c;
+            background: #35425a;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .lesson h2 {
+            color: #f2ca78;
+            font-size: 23px;
+            margin-bottom: 15px;
+        }
+
+        .lesson h3 {
+            color: #f3d28a;
+            font-size: 17px;
+            margin: 18px 0 8px;
+        }
+
+        .lesson p {
+            color: #d2d9e5;
+            margin-bottom: 12px;
+        }
+
+        .lesson ul,
+        .lesson ol {
+            color: #d2d9e5;
+            padding-left: 25px;
+            margin-bottom: 15px;
+        }
+
+        .lesson li {
+            margin-bottom: 7px;
+        }
+
+        .lesson strong {
+            color: #f2ca78;
+        }
+
+        .tip {
+            background: #29364d;
+            border-left: 4px solid #e6bd6c;
+            padding: 15px 18px;
+            margin-top: 18px;
+            color: #f5dfb0;
+            border-radius: 4px;
+        }
+
+        .process {
+            background: #1b293e;
+            border: 1px solid #35425a;
+            border-radius: 10px;
+            padding: 28px;
+            margin: 30px 0;
+        }
+
+        .process h2 {
+            color: #f2ca78;
+            font-size: 23px;
+            margin-bottom: 18px;
+        }
+
+        .process-item {
+            padding: 13px 15px;
+            background: #26364e;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            color: #d2d9e5;
+        }
+
+        .process-item strong {
+            color: #f2ca78;
+        }
+
+        .next-section {
+            background: linear-gradient(135deg, #253a59, #1b293e);
+            border: 1px solid #9b7a43;
+            border-radius: 10px;
+            padding: 28px;
+            margin-top: 35px;
+            text-align: center;
+        }
+
+        .next-section h2 {
+            color: #f2ca78;
+            margin-bottom: 12px;
+        }
+
+        .next-section p {
+            color: #cbd5e1;
+            margin-bottom: 18px;
+        }
+
+        .next-section a {
+            display: inline-block;
+            padding: 10px 24px;
+            background: #e6bd6c;
+            color: #172033;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .next-section a:hover {
+            background: #f5d58e;
+        }
+
+        footer {
+            text-align: center;
+            color: #8290a8;
+            padding: 30px 20px;
+            margin-top: 60px;
+            background: #0c1220;
+            border-top: 1px solid #35425a;
+            font-size: 13px;
+        }
+
+        @media (max-width: 650px) {
+            header {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .banner {
+                padding: 55px 20px;
+            }
+
+            .banner h1 {
+                font-size: 29px;
+            }
+
+            .lesson {
+                padding: 21px;
+            }
+
+            .lesson h2 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html">潘老师的金铲铲学习营地</a>
+    <a class="header-home" href="index.html">返回首页</a>
+</header>
+
+<section class="banner">
+    <div class="banner-label">BEGINNER CLASS</div>
+    <h1>新手入门课堂</h1>
+    <p>从零开始，潘老师带你一步步成为金铲铲高手！</p>
+</section>
+
+<main class="content">
+
+    <a class="back" href="index.html">← 返回网站首页</a>
+
+    <section class="intro">
+        <h2>欢迎来到潘潘专属课堂！</h2>
+
+        <p>
+            欢迎潘潘同学！从今天开始，咱们正式学习金铲铲之战。
+        </p>
+
+        <p>
+            不要求你一上来就会玩什么高端阵容，
+            也不要求你每局都吃鸡。
+            咱们先把基础学扎实，慢慢从新手成长为真正懂运营的玩家。
+        </p>
+
+        <p>
+            课程一共八节，建议按照顺序学习。
+            记住：学习可以慢一点，但别一边看课一边乱花金币！
+        </p>
+
+        <div class="tip">
+            <strong>潘老师开课提醒：</strong>
+            本课程主要讲长期通用的基础知识。
+            英雄、羁绊、装备和具体机制会随赛季变化，
+            实际游戏内容请以当前版本为准。
+        </div>
+    </section>
+
+    <section class="lesson">
+        <div class="lesson-number">第一课</div>
+        <h2>认识金铲铲之战</h2>
+
+        <p>
+            金铲铲之战是一款自走棋策略游戏。
+            玩家需要购买英雄、组成阵容、搭配装备，
+            并通过合理运营提升自己的战斗力。
+        </p>
+
+        <h3>游戏中主要做什么？</h3>
+
+        <ul>
+            <li>购买英雄，组建自己的队伍。</li>
+            <li>利用英雄之间的羁绊获得额外效果。</li>
+            <li>为英雄选择合适的装备。</li>
+            <li>管理金币和经验，提升队伍实力。</li>
+            <li>根据对手的阵容调整站位。</li>
+        </ul>
+
+        <h3>游戏的目标是什么？</h3>
+
+        <p>
+            简单来说，就是通过合理的阵容搭配和运营，
+            尽可能战胜其他玩家，争取更好的排名。
+        </p>
+
+        <p>
+            但是，潘潘要注意了：
+            游戏可不是谁的英雄最贵谁就一定赢。
+            有时候阵容搭配合理，比单纯堆砌高费用英雄更重要。
+        </p>
+
+        <div class="tip">
+            <strong>潘潘注意了：</strong>
+            刚开始不要急着研究什么天胡阵容。
+            先把游戏规则搞明白，别连自己为什么输了都不知道！
+        </div>
+    </section>
+
+    <section class="lesson">
+        <div class="lesson-number">第二课</div>
+        <h2>认识游戏基本元素</h2>
+
+        <h3>1. 英雄</h3>
+        <p>
+            英雄是组成队伍的基本单位。
+            每个英雄都有自己的费用、技能、属性和所属羁绊。
+        </p>
+
+        <h3>2. 羁绊</h3>
+        <p>
+            当场上拥有指定数量的相关英雄时，
+            就可以激活对应羁绊，获得额外的团队效果。
+        </p>
+
+        <h3>3. 装备</h3>
+        <p>
+            装备可以提升英雄的输出能力、生存能力，
+            或者提供其他特殊效果。
+            不同英雄适合的装备也不一样。
+        </p>
+
+        <h3>4. 金币</h3>
+        <p>
+            金币可以用于购买英雄、刷新商店和购买经验。
+            它是游戏中非常重要的资源。
+        </p>
+
+        <h3>5. 等级与人口</h3>
+        <p>
+            等级会影响队伍能够上场的英雄数量，
+            也会影响商店中不同费用英雄出现的概率。
+        </p>
+
+        <div class="tip">
+            <strong>潘潘注意了：</strong>
+            英雄、羁绊、装备、金币，这些可不是摆设！
+            它们之间都有关系。
+            别光顾着买英雄，连羁绊是什么都不看呀。
+        </div>
+    </section>
+
+    <section class="lesson">
+        <div class="lesson-number">第三课</div>
+        <h2>学会认识英雄费用</h2>
+
+        <p>
+            游戏中的英雄通常按照费用划分不同档次。
+            不同费用的英雄，获取难度和出现概率也有所不同。
+        </p>
+
+        <h3>为什么要理解英雄费用？</h3>
+
+        <ul>
+            <li>不同费用的英雄出现概率与等级有关。</li>
+            <li>低费用英雄可能适合前期过渡或追三星。</li>
+            <li>高费用英雄可能承担后期阵容的重要职责。</li>
+            <li>阵容需要根据核心英雄的费用决定运营路线。</li>
+        </ul>
+
+        <h3>举个例子</h3>
+
+        <p>
+            假设一套阵容主要依靠低费用英雄作为核心，
+            那么你可能需要在适合的等级阶段寻找这些英雄。
+        </p>
+
+        <p>
+            如果一套阵容主要依靠高费用英雄，
+            那么你就需要考虑如何积累经济、提升等级，
+            为后期寻找核心英雄做准备。
+        </p>
+
+        <div class="tip">
+            <strong>潘潘注意了：</strong>
+            别看见高费用英雄就两眼放光！
+            贵不代表一定适合你，买回来放不上场，那可就尴尬了。
+        </div>
+    </section>
+
+    <section class="lesson">
+        <div class="lesson-number">第四课</div>
+        <h2>认识金币与经济管理</h2>
+
+        <p>
+            金币是游戏中非常重要的资源。
+            购买英雄、刷新商店和提升等级都需要消耗金币。
+        </p>
+
+        <h3>金币主要有哪些用途？</h3>
+
+        <ul>
+            <li><strong>购买英雄：</strong>从商店中购买需要的棋子。</li>
+            <li><strong>刷新商店：</strong>寻找自己需要的英雄。</li>
+            <li><strong>购买经验：</strong>提升等级，增加上场人数。</li>
+            <li><strong>积累经济：</strong>保留金币，争取利息等经济收益。</li>
+        </ul>
+
+        <h3>为什么要存钱？</h3>
+
+        <p>
+            保留金币可以帮助我们获得经济收益，
+            也能让后续升级和搜牌有更多选择。
+        </p>
+
+        <h3>是不是金币越多越好？</h3>
+
+        <p>
+            当然不是！
+            如果队伍太弱、血量压力很大，
+            一直存钱可能还没等到后期就被淘汰了。
+        </p>
+
+        <p>
+            经济管理真正重要的是：
+            在合适的时候存钱，在需要提升战斗力的时候花钱。
+        </p>
+
+        <div class="tip">
+            <strong>潘潘注意了：</strong>
+            金币不是让你拿来挥霍的，也不是让你供起来看的！
+            血量都快见底了，还在存钱？
+            潘潘，你这是准备把金币带进下一局吗？
+        </div>
+    </section>
+
+    <section class="lesson">
+        <div class="lesson-number">第五课</div>
+        <h2>认识装备与装备合成</h2>
+
+        <p>
+            装备可以让英雄变得更强。
+            不同装备提供的属性和特殊效果不同，
+            因此需要根据英雄的定位进行分配。
+        </p>
+
+        <h3>装备应该怎么分配？</h3>
+
+        <ul>
+            <li><strong>输出英雄：</strong>优先考虑适合其输出方式的装备。</li>
+            <li><strong>前排坦克：</strong>优先考虑提高生存能力的装备。</li>
+            <li><strong>功能英雄：</strong>根据技能和团队需求选择装备。</li>
+        </ul>
+
+        <h3>装备合成需要注意什么？</h3>
+
+        <p>
+            游戏中通常可以通过基础装备合成更完整的装备。
+            合成之前，要先考虑当前阵容需要什么，
+            不要看到能合成就马上点下去。
+        </p>
+
+        <p>
+            如果装备暂时不适合当前英雄，也可以先保留，
+            等找到更合适的使用对象再进行安排。
+        </p>
+
+        <div class="tip">
+            <strong>潘潘注意了：</strong>
+            装备不是谁捡到就给谁！
+            给一个不适合的英雄穿上好装备，
+            就像给拖拉机装跑车轮胎，听起来很努力，实际上不一定有用。
+        </div>
+    </section>
+
+    <section class="lesson">
+        <div class="lesson-number">第六课</div>
+        <h2>学会组成一套阵容</h2>
+
+        <p>
+            一套完整的阵容，不是把几个看起来很厉害的英雄
+            随便放在一起就行了。
+            英雄之间需要相互配合。
+        </p>
+
+        <h3>一套阵容通常需要考虑什么？</h3>
+
+        <ul>
+            <li><strong>核心输出：</strong>负责制造主要伤害。</li>
+            <li><strong>前排坦克：</strong>负责吸收伤害，保护后排。</li>
+            <li><strong>辅助英雄：</strong>提供增益、控制或者其他功能。</li>
+            <li><strong>羁绊组成：</strong>让英雄之间形成有效配合。</li>
+        </ul>
+
+        <h3>学习阵容时应该先看什么？</h3>
+
+        <ol>
+            <li>找出这套阵容的核心输出是谁。</li>
+            <li>了解哪些英雄负责前排。</li>
+            <li>查看核心英雄需要什么装备。</li>
+            <li>了解阵容需要多少人口才能成型。</li>
+            <li>弄清楚哪些英雄可以作为过渡棋子。</li>
+        </ol>
+
+        <div class="tip">
+            <strong>潘潘注意了：</strong>
+            别只看攻略里的阵容截图，然后照着摆棋子！
+            你得知道每个英雄为什么上场。
+            不然阵容少一个人，你是不是就不知道怎么办了？
+        </div>
+    </section>
+
+    <section class="lesson">
+        <div class="lesson-number">第七课</div>
+        <h2>学会站位与观察对手</h2>
+
+        <p>
+            即使阵容和装备都不错，
+            站位不合理也可能输掉战斗。
+            站位的作用，是让自己的英雄尽可能发挥优势。
+        </p>
+
+        <h3>站位需要考虑哪些内容？</h3>
+
+        <ul>
+            <li>前排英雄应该承担主要伤害。</li>
+            <li>后排输出英雄需要尽量获得安全的输出环境。</li>
+            <li>注意对手的范围伤害和控制技能。</li>
+            <li>观察对手核心英雄的位置。</li>
+            <li>根据对手阵容变化，适当调整自己的阵型。</li>
+        </ul>
+
+        <h3>为什么要观察对手？</h3>
+
+        <p>
+            因为每一场战斗面对的对手都可能不同。
+            如果一直使用同一种站位，
+            很容易被对手针对。
+        </p>
+
+        <p>
+            比如，对手的主要输出集中在一侧，
+            你就可以考虑调整前排和关键英雄的位置，
+            尽量减少自己受到的威胁。
+        </p>
+
+        <div class="tip">
+            <strong>潘潘注意了：</strong>
+            前排都倒光了，后排输出再高也只能干瞪眼！
+            别只顾着看自己的棋子，也看看对面准备怎么打你。
+        </div>
+    </section>
+
+    <section class="lesson">
+        <div class="lesson-number">第八课</div>
+        <h2>理解一局游戏的运营流程</h2>
+
+        <p>
+            一局游戏可以大致按照前期、中期和后期来理解。
+            不同阶段的主要任务并不相同。
+        </p>
+
+        <h3>前期：建立基础</h3>
+
+        <ul>
+            <li>观察商店，选择合适的英雄。</li>
+            <li>利用已有英雄组成过渡阵容。</li>
+            <li>观察装备，考虑可能的发展方向。</li>
+            <li>尽量管理好金币和血量。</li>
+        </ul>
+
+        <h3>中期：确定方向</h3>
+
+        <ul>
+            <li>根据已有英雄和装备确定阵容方向。</li>
+            <li>判断当前是否需要提升等级。</li>
+            <li>根据阵容需求决定是否搜牌。</li>
+            <li>及时补充羁绊和阵容强度。</li>
+        </ul>
+
+        <h3>后期：完善阵容</h3>
+
+        <ul>
+            <li>补齐阵容需要的关键英雄。</li>
+            <li>合理分配剩余装备。</li>
+            <li>根据对手调整站位。</li>
+            <li>根据剩余血量和经济决定最后的操作。</li>
+        </ul>
+
+        <div class="tip">
+            <strong>潘潘注意了：</strong>
+            前期别急着想吃鸡，中期别只顾着搜牌，
+            后期也别站着发呆！
+            每个阶段都有自己的任务，咱们一步一步来。
+        </div>
+    </section>
+
+    <!-- 一局游戏的学习流程 -->
+
+    <section class="process">
+
+        <h2>潘潘的第一局学习任务</h2>
+
+        <p style="color:#cbd5e1; margin-bottom:20px;">
+            先不要求吃鸡，完成下面这些任务，就算迈出了第一步！
+        </p>
+
+        <div class="process-item">
+            <strong>任务一：</strong>
+            能够认识商店里的英雄，知道怎么购买和上场。
+        </div>
+
+        <div class="process-item">
+            <strong>任务二：</strong>
+            能够看懂英雄羁绊，知道自己激活了什么效果。
+        </div>
+
+        <div class="process-item">
+            <strong>任务三：</strong>
+            能够区分前排和后排，知道装备应该怎么分配。
+        </div>
+
+        <div class="process-item">
+            <strong>任务四：</strong>
+            能够理解金币的用途，不再随意花光所有金币。
+        </div>
+
+        <div class="process-item">
+            <strong>任务五：</strong>
+            能够观察对手，并尝试调整自己的站位。
+        </div>
+
+        <div class="tip">
+            <strong>对于潘同学评价标准：</strong>
+            这五项任务能完成，就算合格！（会不会太苛刻了）
+        </div>
+
+    </section>
+
+    <!-- 进阶入口 -->
+
+    <section class="next-section">
+
+        <h2>新手课程学完了，准备进阶了吗？</h2>
+
+        <p>
+            恭喜潘潘完成基础课程！
+            接下来可以进入图文攻略专区，
+            学习更深入的阵容、装备和运营技巧。
+        </p>
+
+        <a href="guide.html">进入图文攻略 →</a>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 潘老师的金铲铲学习营地</p>
+    <p>非官方玩家学习网站，仅用于金铲铲之战学习交流</p>
+    <p>潘潘，学习归学习，别忘了多打几局练习哦！</p>
+</footer>
+
+</body>
+</html>

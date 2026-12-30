@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>视频教程 - 潘老师的金铲铲学习营地</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft YaHei", sans-serif;
+            background: #101522;
+            color: #ffffff;
+            line-height: 1.7;
+        }
+
+        header {
+            background: #172238;
+            padding: 22px 8%;
+            border-bottom: 1px solid #b99545;
+        }
+
+        .logo {
+            color: #e8c66a;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            margin-right: 28px;
+        }
+
+        nav a:hover {
+            color: #e8c66a;
+        }
+
+        .banner {
+            text-align: center;
+            padding: 65px 20px;
+            background: linear-gradient(135deg, #1b2a45, #101522);
+        }
+
+        .banner h1 {
+            color: #e8c66a;
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .banner p {
+            color: #c4cbd8;
+            font-size: 16px;
+        }
+
+        .container {
+            width: 84%;
+            max-width: 1200px;
+            margin: 45px auto;
+        }
+
+        .section-title {
+            color: #e8c66a;
+            font-size: 25px;
+            margin-bottom: 25px;
+            border-left: 4px solid #e8c66a;
+            padding-left: 12px;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .video-card {
+            background: #1b263a;
+            border: 1px solid #34445e;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .video-placeholder {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #263650;
+            overflow: hidden;
+        }
+
+        .video-placeholder iframe {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .video-info {
+            padding: 22px;
+        }
+
+        .video-info h3 {
+            color: #ffffff;
+            margin-bottom: 12px;
+        }
+
+        .video-info p {
+            color: #b9c2d1;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .tag {
+            display: inline-block;
+            color: #e8c66a;
+            border: 1px solid #a9873e;
+            border-radius: 20px;
+            padding: 3px 12px;
+            font-size: 12px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 60px;
+            background: #172238;
+            color: #8994a6;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 20px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px 15px 5px 0;
+            }
+
+            .banner h1 {
+                font-size: 28px;
+            }
+
+            .container {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">潘老师的金铲铲学习营地</div>
+
+        <nav>
+            <a href="index.html">首页</a>
+            <a href="guide.html">图文攻略</a>
+            <a href="video.html">视频教程</a>
+            <a href="beginner.html">新手入门</a>
+        </nav>
+    </header>
+
+    <section class="banner">
+        <h1>视频教程</h1>
+        <p>通过视频学习阵容搭配、运营思路与实战技巧</p>
+    </section>
+
+    <main class="container">
+
+        <h2 class="section-title">精选视频课程</h2>
+
+        <div class="video-grid">
+
+            <!-- 第一课 -->
+            <div class="video-card">
+
+                <div class="video-placeholder">
+                    <iframe
+                        src="https://player.bilibili.com/player.html?bvid=BV1UgpN6nEcw&page=1&high_quality=1&danmaku=0"
+                        allowfullscreen="true"
+                        scrolling="no"
+                        frameborder="0">
+                    </iframe>
+                </div>
+
+                <div class="video-info">
+                    <h3>第一课：金铲铲基础入门</h3>
+                    <p>了解游戏基本规则、金币机制、等级和棋子基础知识。</p>
+                    <span class="tag">新手入门</span>
+                </div>
+
+            </div>
+
+            <!-- 第二课 -->
+            <div class="video-card">
+
+                <div class="video-placeholder">
+                    <iframe
+                        src="https://player.bilibili.com/player.html?bvid=BV1R6fbB9E3M&page=1&high_quality=1&danmaku=0"
+                        allowfullscreen="true"
+                        scrolling="no"
+                        frameborder="0">
+                    </iframe>
+                </div>
+
+                <div class="video-info">
+                    <h3>第二课：阵容搭配基础</h3>
+                    <p>学习如何根据棋子、羁绊和装备选择合适的阵容。</p>
+                    <span class="tag">阵容教学</span>
+                </div>
+
+            </div>
+
+            <!-- 第三课 -->
+            <div class="video-card">
+
+                <div class="video-placeholder">
+                    <iframe
+                        src="https://player.bilibili.com/player.html?bvid=BV1vpUzz6EJG&page=1&high_quality=1&danmaku=0"
+                        allowfullscreen="true"
+                        scrolling="no"
+                        frameborder="0">
+                    </iframe>
+                </div>
+
+                <div class="video-info">
+                    <h3>第三课：经济运营思路</h3>
+                    <p>了解金币利息、升级时机和搜牌节奏。</p>
+                    <span class="tag">进阶教学</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer>
+        潘老师的金铲铲学习营地｜非官方玩家学习网站
+    </footer>
+
+</body>
+</html>

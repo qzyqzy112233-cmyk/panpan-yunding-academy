@@ -1,0 +1,539 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>潘老师的金铲铲学习营地</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Microsoft YaHei", sans-serif;
+            background: #101522;
+            color: #ffffff;
+            line-height: 1.7;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* 顶部导航 */
+
+        header {
+            background: rgba(27, 38, 58, 0.97);
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #35425a;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            color: #f2ca78;
+        }
+
+        nav {
+            display: flex;
+            gap: 28px;
+        }
+
+        nav a {
+            color: #e5e7eb;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #f2ca78;
+        }
+
+        /* 首页主视觉 */
+
+        .hero {
+            position: relative;
+            text-align: center;
+            padding: 115px 20px 125px;
+            background:
+                radial-gradient(ellipse at top, #344c70 0%, transparent 65%),
+                linear-gradient(135deg, #243451, #111827);
+            border-bottom: 1px solid #394b65;
+        }
+
+        .hero-label {
+            display: inline-block;
+            padding: 7px 18px;
+            border: 1px solid #a9874d;
+            border-radius: 30px;
+            color: #f2ca78;
+            font-size: 13px;
+            margin-bottom: 25px;
+            letter-spacing: 2px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            color: #f2ca78;
+            margin-bottom: 18px;
+            letter-spacing: 3px;
+        }
+
+        .hero .subtitle {
+            font-size: 21px;
+            color: #ffffff;
+            margin-bottom: 12px;
+        }
+
+        .hero .description {
+            color: #b9c5d7;
+            font-size: 15px;
+        }
+
+        .hero button {
+            margin-top: 35px;
+            padding: 14px 38px;
+            border: none;
+            border-radius: 6px;
+            background: linear-gradient(135deg, #f2d18a, #d4a94f);
+            color: #172033;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .hero button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(214, 169, 79, 0.25);
+        }
+
+        /* 通用内容区域 */
+
+        .container {
+            max-width: 1150px;
+            margin: 65px auto;
+            padding: 0 22px;
+        }
+
+        .section-heading {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 27px;
+            color: #f2ca78;
+            margin-bottom: 8px;
+        }
+
+        .section-description {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        /* 学习专区 */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .card {
+            display: block;
+            background: linear-gradient(145deg, #223149, #1a2639);
+            padding: 30px;
+            border: 1px solid #354761;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: #c6a15b;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-icon {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            color: #f2ca78;
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #cbd5e1;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .card-more {
+            display: inline-block;
+            margin-top: 20px;
+            color: #e6bd6c;
+            font-size: 14px;
+        }
+
+        /* 学习路线 */
+
+        .learning-section {
+            background: #172235;
+            padding: 40px;
+            border: 1px solid #35425a;
+            border-radius: 12px;
+        }
+
+        .learning-list {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-top: 30px;
+        }
+
+        .learning-item {
+            background: #223149;
+            border-radius: 9px;
+            padding: 22px 16px;
+            text-align: center;
+            border: 1px solid #3b4b63;
+        }
+
+        .learning-number {
+            color: #d9ae5c;
+            font-size: 25px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .learning-item h3 {
+            color: #f2ca78;
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .learning-item p {
+            color: #aebbd0;
+            font-size: 13px;
+        }
+
+        /* 精选攻略 */
+
+        .article-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .article-card {
+            background: #1d293d;
+            border: 1px solid #35425a;
+            padding: 24px;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .article-card:hover {
+            border-color: #d6a84f;
+            transform: translateY(-4px);
+        }
+
+        .article-tag {
+            display: inline-block;
+            color: #e8c477;
+            background: #35425a;
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-bottom: 13px;
+        }
+
+        .article-card h3 {
+            color: #f3d28a;
+            font-size: 17px;
+            margin-bottom: 12px;
+        }
+
+        .article-card p {
+            color: #b9c5d7;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .article-card .read-more {
+            display: inline-block;
+            margin-top: 16px;
+            color: #e6bd6c;
+            font-size: 13px;
+        }
+
+        /* 页脚 */
+
+        footer {
+            text-align: center;
+            padding: 35px 20px;
+            color: #8290a8;
+            background: #0c1220;
+            border-top: 1px solid #35425a;
+            margin-top: 85px;
+            font-size: 13px;
+        }
+
+        footer p {
+            margin: 5px 0;
+        }
+
+        /* 手机端适配 */
+
+        @media (max-width: 800px) {
+            header {
+                flex-direction: column;
+                gap: 18px;
+                padding: 20px;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 18px;
+            }
+
+            .hero {
+                padding: 85px 20px;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .cards,
+            .article-list {
+                grid-template-columns: 1fr;
+            }
+
+            .learning-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .learning-section {
+                padding: 25px 18px;
+            }
+        }
+
+        @media (max-width: 450px) {
+            .hero h1 {
+                font-size: 29px;
+            }
+
+            .learning-list {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- 顶部导航 -->
+
+<header>
+    <div class="logo">潘老师的金铲铲学习营地</div>
+
+    <nav>
+        <a href="index.html">首页</a>
+        <a href="guide.html">图文攻略</a>
+        <a href="video.html">视频教程</a>
+        <a href="beginner.html">新手入门</a>
+    </nav>
+</header>
+
+<!-- 首页主视觉 -->
+
+<section class="hero">
+
+    <div class="hero-label">TACTICAL LEARNING CAMP</div>
+
+    <h1>从新手到高手</h1>
+
+    <p class="subtitle">潘潘的金铲铲学习营地-重生归来，这次潘潘要夺回失去的一切</p>
+
+    <p class="description">
+        学阵容 · 懂装备 · 会运营 · 提升实战水平
+    </p>
+
+    <button onclick="document.getElementById('learning').scrollIntoView({behavior:'smooth'})">
+        开始学习 →
+    </button>
+
+</section>
+
+<main>
+
+    <!-- 学习专区 -->
+
+    <section class="container" id="learning">
+
+        <div class="section-heading">
+            <h2 class="section-title">学习专区</h2>
+            <p class="section-description">
+                选择适合自己的学习方式，逐步掌握游戏技巧。
+            </p>
+        </div>
+
+        <div class="cards">
+
+            <a class="card" href="guide.html">
+                <div class="card-icon">📖</div>
+                <h3>图文攻略</h3>
+                <p>
+                    系统学习阵容搭配、装备选择、英雄站位、
+                    经济运营和版本分析。
+                </p>
+                <span class="card-more">查看全部攻略 →</span>
+            </a>
+
+            <a class="card" href="video.html">
+                <div class="card-icon">🎬</div>
+                <h3>视频教程</h3>
+                <p>
+                    通过实战视频了解阵容思路、
+                    对局操作和进阶技巧。
+                </p>
+                <span class="card-more">观看教学视频 →</span>
+            </a>
+
+            <a class="card" href="beginner.html">
+                <div class="card-icon">🎓</div>
+                <h3>新手入门</h3>
+                <p>
+                    从基础规则、游戏机制开始，
+                    一步一步建立自己的游戏理解。
+                </p>
+                <span class="card-more">开始基础学习 →</span>
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- 学习路线 -->
+
+    <section class="container">
+
+        <div class="learning-section">
+
+            <div class="section-heading">
+                <h2 class="section-title">推荐学习路线</h2>
+                <p class="section-description">
+                    按照学习顺序逐步进阶，不用一开始就掌握所有内容。
+                </p>
+            </div>
+
+            <div class="learning-list">
+
+                <div class="learning-item">
+                    <div class="learning-number">01</div>
+                    <h3>认识游戏</h3>
+                    <p>了解规则、英雄、羁绊和基础机制。</p>
+                </div>
+
+                <div class="learning-item">
+                    <div class="learning-number">02</div>
+                    <h3>学习阵容</h3>
+                    <p>理解阵容搭配、核心英雄和装备选择。</p>
+                </div>
+
+                <div class="learning-item">
+                    <div class="learning-number">03</div>
+                    <h3>掌握运营</h3>
+                    <p>学习经济管理、升级节奏和搜牌时机。</p>
+                </div>
+
+                <div class="learning-item">
+                    <div class="learning-number">04</div>
+                    <h3>实战进阶</h3>
+                    <p>分析对手、调整站位并适应版本变化。</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- 精选攻略 -->
+
+    <section class="container">
+
+        <div class="section-heading">
+            <h2 class="section-title">精选学习内容</h2>
+            <p class="section-description">
+                从基础运营到版本理解，进一步提升自己的游戏思路。
+            </p>
+        </div>
+
+        <div class="article-list">
+
+            <a class="article-card" href="article7.html">
+                <span class="article-tag">经济运营</span>
+                <h3>如何理解金铲铲的经济运营？</h3>
+                <p>
+                    学会管理金币、理解利息和连胜连败，
+                    让每一枚金币发挥更大的作用。
+                </p>
+                <span class="read-more">阅读文章 →</span>
+            </a>
+
+            <a class="article-card" href="article9.html">
+                <span class="article-tag">搜牌技巧</span>
+                <h3>什么时候应该花金币搜牌？</h3>
+                <p>
+                    理解搜牌的目的，结合阵容需求、
+                    当前血量和经济判断刷新时机。
+                </p>
+                <span class="read-more">阅读文章 →</span>
+            </a>
+
+            <a class="article-card" href="article12.html">
+                <span class="article-tag">版本理解</span>
+                <h3>版本更新后应该如何调整玩法？</h3>
+                <p>
+                    学会分析版本变化，调整阵容、
+                    装备和运营思路。
+                </p>
+                <span class="read-more">阅读文章 →</span>
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- 页脚 -->
+
+<footer>
+    <p>© 2026 潘老师的金铲铲学习营地</p>
+    <p>非官方玩家学习网站，仅用于金铲铲之战学习交流</p>
+</footer>
+
+</body>
+</html>
